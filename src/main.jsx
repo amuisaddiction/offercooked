@@ -329,6 +329,9 @@ function App() {
         </nav>
       </header>
       <main>
+        {import.meta.env.PROD && location.hostname !== "localhost" && location.hostname !== "127.0.0.1" && (
+          <p role="note">Public demo. Everyone can view and change saved offers. Use sample data only.</p>
+        )}
         {error && (
           <div role="alert" className="panel bad">
             {error} <a href={location.href}>Reload</a>

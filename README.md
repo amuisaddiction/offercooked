@@ -45,3 +45,7 @@ Playwright serves the production preview with an isolated database and unavailab
 ## Architecture and limits
 
 React, Vite and Tailwind render the studio. FastAPI and Pydantic validate offers. The Python ledger calculates exposure in integer paise, SQLite persists rule versions and replays, and scikit-learn scores Pandas journey features separately. This local single-user prototype supports flat cashback on a single order. The [runbook](docs/RUNBOOK.md) explains endpoints, recovery assumptions, AI limitations and scoring. The starter brief describes additional goals beyond this release.
+
+## OpenVerse hosting
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the Free Render Blueprint, Turso libSQL setup and required live persistence checks. Hosted history is shared. Use sample offers only.

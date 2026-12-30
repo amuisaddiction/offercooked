@@ -3,9 +3,10 @@ export const money = (n) =>
   "₹" +
   Math.floor(n / 100).toLocaleString("en-IN") +
   (n % 100 ? "." + String(n % 100).padStart(2, "0") : "");
+const origin = (import.meta.env.VITE_API_ORIGIN || "").trim().replace(/\/+$/, "");
 export async function api(path, data) {
   const res = await fetch(
-    "/api/" + path,
+    origin + "/api/" + path,
     data
       ? {
           method: "POST",

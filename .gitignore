@@ -14,3 +14,10 @@ playwright-report/
 *.key
 .gitkeep
 .ruff_cache/
+
+*.sqlite3*
+*.dump
+*.backup
+*.sql
+*.env
+*.env.local

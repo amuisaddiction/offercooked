@@ -6,6 +6,7 @@ import httpx
 from pydantic import Field
 
 from .ledger import Candidate, Kind, Strict
+from .storage import production
 
 
 class Advice(Strict):
@@ -23,6 +24,8 @@ def endpoint(path):
 
 
 def discover():
+    if production():
+        return None
     try:
         data = (
             httpx.get(endpoint("/models"), timeout=2, trust_env=False)

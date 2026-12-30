@@ -31,3 +31,7 @@ Browser (React + Vite + Tailwind)
 
 ## Deployment note
 LM Studio running on a local machine is not reachable by a public hosted frontend/backend by default. Local demo mode can use LM Studio. Hosted mode must show AI unavailable and provide an explicitly labelled rule-based/manual path unless a real inference service is configured.
+
+## Hosted demo configuration
+
+The production Docker image serves Vite output from backend.site alongside the API. APP_ENV=production or RENDER=true selects remote Turso libSQL over HTTPS and disables local inference. Missing credentials fail closed. Local development keeps SQLite. Both adapters use a conditional update on the current version count to prevent lost updates. See [deployment steps](DEPLOYMENT.md).

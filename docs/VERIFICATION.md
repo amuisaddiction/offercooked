@@ -18,3 +18,10 @@ The FastAPI TestClient issued a Starlette deprecation warning for httpx. The SQL
 - No Lighthouse, independent fresh clone, cross-browser checks, hosted deployment or security review. No pre-existing frontend lint or typecheck script. Tests measure synthetic examples only.
 
 Initial checks caught duplicate SQLite record IDs on reread, font import and Windows launch paths, and a test racing draft navigation. Fixed and reran. Windows sandbox blocked temp directory access for one rerun. Final checks ran with host access.
+
+## Deployment preparation checks
+
+- python -m pytest -q produced 26 passed, 1 warning in 14.90s. Includes simulated Turso HTTP with SQLite execution, production storage failure, redaction and CORS.
+- npm run build succeeded in 5.90s. npm test -- --reporter=line produced 5 passed (47.6s) against Vite preview and the local API.
+- Local FastAPI TestClient with APP_ENV=production served the six main SPA routes and both JS/CSS bundles. Missing storage credentials returned 503 for readiness while liveness stayed available.
+- Linux x86-64 Python 3.14 wheel resolution passed a pip dry run. Docker was unavailable. The container build, Render resources, real Turso requests, persistence across service restarts and public URL remain unverified. Follow DEPLOYMENT.md before submission.
