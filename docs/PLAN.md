@@ -1,0 +1,1 @@
+Keep the supplied specs and configuration. Replace starter instructions with setup guidance. Add a tested cashback ledger, versioned API, local interpretation and anomaly scoring, then merchant UI, browser verification and evaluation. Prioritize cashback with returns and cancellations. Preserve historical results on every change.

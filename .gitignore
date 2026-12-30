@@ -1,0 +1,15 @@
+.env*
+!.env.example
+.venv/
+*.db*
+*.sqlite*
+*.log
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.pem
+*.key
+.gitkeep

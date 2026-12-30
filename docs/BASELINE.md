@@ -1,0 +1,2 @@
+git status -sb, git remote -v and git log -4 --oneline each returned "fatal: not a git repository (or any of the parent directories): .git".
+rg --files listed only markdown. git ls-remote https://github.com/amuisaddiction/offercooked returned no refs after allowing network. gh repo view amuisaddiction/offercooked --json isEmpty,defaultBranchRef returned {"defaultBranchRef":{"name":""},"isEmpty":true}. No baseline launch or test command existed.
