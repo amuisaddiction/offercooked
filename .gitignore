@@ -13,3 +13,4 @@ playwright-report/
 *.pem
 *.key
 .gitkeep
+.ruff_cache/
