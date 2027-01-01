@@ -229,10 +229,10 @@ export default function Landing() {
         </div>
         <div className="split">
           <article className="panel bg-peach">
-            <h3>AI reads the fine print</h3>
+            <h3>Optional AI for local use</h3>
             <p>
-              Local AI suggests rules and spots missing terms. You approve every
-              policy, or enter it yourself.
+              When you run OfferCooked locally with LM Studio, AI can suggest
+              rules and flag missing terms. The hosted demo uses manual entry.
             </p>
           </article>
           <article className="panel bg-mint">

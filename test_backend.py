@@ -1,3 +1,5 @@
+import json
+
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -62,6 +64,42 @@ def test_versions(tmp_path, monkeypatch):
     a, b = TestClient(app).get(f"{path}/{key}").json()["versions"]
     assert a["total"] > b["total"] == 0
     assert [x["actions"] for x in a["cases"]] == [x["actions"] for x in b["cases"]]
+
+
+def test_ai_suggestions_do_not_duplicate_journeys(monkeypatch, tmp_path):
+    monkeypatch.setenv("DATABASE_URL", str(tmp_path / "suggestions.db"))
+    monkeypatch.setattr(ai, "discover", lambda: "mock")
+    advice = {
+        "rules": r.model_dump(),
+        "questions": [],
+        "scenarios": ["partial", "full", "cancel", "spent"],
+        "explanation": "Test",
+        "improvement": "Reverse cashback",
+    }
+
+    def post(url, **kwargs):
+        return httpx.Response(
+            200,
+            request=httpx.Request("POST", url),
+            json={"choices": [{"message": {"content": json.dumps(advice)}}]},
+        )
+
+    monkeypatch.setattr(httpx, "post", post)
+    client = TestClient(app)
+    draft = client.post(
+        "/api/offers",
+        json={"name": "Regression", "description": "Cashback", "interpret": True},
+    ).json()
+    assert draft["advice"]["source"] == "llm"
+    assert draft["advice"]["scenarios"] == advice["scenarios"]
+    run = client.post(
+        f"/api/offers/{draft['id']}/run",
+        json={"version": 0, "confirmed": True, "rules": draft["advice"]["rules"]},
+    ).json()["versions"][0]
+    assert (len(run["cases"]), run["total"]) == (26, 130000)
+    assert [case["actions"] for case in run["cases"]] == json.loads(
+        json.dumps([case["actions"] for case in journeys(r)])
+    )
 
 
 def test_flags():

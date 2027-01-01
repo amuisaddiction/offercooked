@@ -84,9 +84,7 @@ def journeys(rule, suggestions=()):
         total = m + rng.randrange(m + 1)
         if total > 1:
             add(f"Basket {i + 1:02}", "partial", total, rng.randrange(1, total))
-    for k in dict.fromkeys(suggestions):
-        if k != "mixed" or (rule.category and m > part):
-            template(k, "AI selection · ")
+    # Suggestions are advisory. The standard templates already cover every kind.
     return cases
 
 

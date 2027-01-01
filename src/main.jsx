@@ -159,10 +159,10 @@ function Editor({ offer, submit, busy }) {
                 ))}
               </div>
               <label>
-                Eligible category or product
+                Excluded-item test label (optional)
                 <input
                   maxLength={80}
-                  placeholder="All products"
+                  placeholder="e.g. Gift card"
                   {...field("category")}
                 />
               </label>
@@ -214,8 +214,9 @@ function Editor({ offer, submit, busy }) {
             <>
               <h3>{money(paise(rules.reward))} cashback</h3>
               <p>
-                Spend at least {money(paise(rules.minimum))} on{" "}
-                {rules.category || "all products"}.
+                Spend at least {money(paise(rules.minimum))}.
+                {rules.category?.trim() &&
+                  " Excluded-item test label: " + rules.category.trim()}
               </p>
             </>
           ) : (
@@ -234,8 +235,7 @@ function Editor({ offer, submit, busy }) {
           )}
           {review && (
             <p>
-              Confirming saves a new version. Check all fields, including any
-              terms AI missed.
+              Check all fields before confirming. Confirmation saves a new version.
             </p>
           )}
         </aside>

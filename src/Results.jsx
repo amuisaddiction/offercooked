@@ -152,7 +152,8 @@ export function Lab({ offer, index }) {
       </div>
       <p>
         {money(run.rules.reward)} on {money(run.rules.minimum)}+ ·{" "}
-        {run.rules.category || "All products"} · Returns {run.rules.returns} ·
+        {run.rules.category && `Excluded-item test label: ${run.rules.category} · `}
+        Returns {run.rules.returns} ·
         Cancellation {run.rules.cancellation}
       </p>
       <Stats
@@ -248,6 +249,12 @@ export function Fix({ offer, submit, busy }) {
                 : "Exposure increased"}{" "}
             · {money(before.total)} → {money(run.total)}
           </h3>
+          {run.rules.returns === "reverse" && (
+            <p>
+              Assumes ineligible cashback is fully recovered, including cashback
+              already spent.
+            </p>
+          )}
           <p>
             {run.cases.length} identical journeys · Seed {run.seed}. Returns{" "}
             {before.rules.returns} → {run.rules.returns}. Cancellation{" "}
