@@ -1,6 +1,10 @@
 ﻿# OfferCooked
 
+**[Try the live demo](https://offercooked.onrender.com)** · [Verification results](docs/VERIFICATION.md) · [Technology stack](docs/TECH_STACK.md)
+
 **Break your offers before customers do.** Test a cashback rule before launch, replay a refund and check whether a policy change protects the margin without withholding earned rewards.
+
+The hosted demo uses manual entry. Anyone with the link can view saved offers and add versions. Use sample data only.
 
 ![OfferCooked landing page](docs/screens/landing.png)
 
@@ -27,7 +31,17 @@ In a second terminal run `npm.cmd run dev` and open [the studio](http://localhos
 
 ## Optional local AI
 
-Copy config/.env.example to .env in the root. Start the LM Studio OpenAI-compatible server with a chat model loaded. The API queries http://localhost:1234/v1/models and selects the first non-embedding ID unless LM_STUDIO_MODEL selects an exact returned ID. Configure LM_STUDIO_BASE_URL and LM_STUDIO_TIMEOUT_SECONDS if needed. Reload the studio, opt into interpretation and check the draft. Keep manual mode for offline demos. No key is required by the default local setup. Keep private data out of test descriptions.
+Start LM Studio's OpenAI-compatible server with a chat model loaded. The backend selects the first non-embedding ID unless you specify an exact ID returned by [the models endpoint](http://127.0.0.1:1234/v1/models). The default local setup requires no API key.
+
+To reproduce the verified setup, copy `config/.env.example` to `.env` in the repository root if you don't already have one. Set these local values after confirming the model ID.
+
+```dotenv
+LM_STUDIO_BASE_URL=http://127.0.0.1:1234/v1
+LM_STUDIO_MODEL=qwen/qwen3-4b-2507
+LM_STUDIO_TIMEOUT_SECONDS=120
+```
+
+Restart FastAPI, reload the studio, enter an offer name and description, select **Interpret with** the listed model and click **Interpret & review**. Check the amounts and policies before confirming. Manual entry remains available if inference fails.
 
 ## Checks
 
@@ -44,7 +58,9 @@ Playwright serves the production preview with an isolated database and unavailab
 
 ## Architecture and limits
 
-React, Vite and Tailwind render the studio. FastAPI and Pydantic validate offers. The Python ledger calculates exposure in integer paise, SQLite persists rule versions and replays, and scikit-learn scores Pandas journey features separately. This local single-user prototype supports flat cashback on a single order. The [runbook](docs/RUNBOOK.md) explains endpoints, recovery assumptions, AI limitations and scoring. The starter brief describes additional goals beyond this release.
+React, Vite and Tailwind render the studio. FastAPI and Pydantic validate offers. SQLite stores versions and replays locally, and Turso libSQL stores them on Render. The Python ledger calculates simulated exposure in integer paise. Isolation Forest flags unusual journeys separately.
+
+Each journey covers one order with flat cashback. Reversal assumes full recovery, even when the shopper has spent the cashback. The [runbook](docs/RUNBOOK.md) explains the excluded-item test, AI limitations and scoring. The starter brief describes additional goals beyond this release.
 
 ## OpenVerse hosting
 

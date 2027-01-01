@@ -1,6 +1,10 @@
 # OfferCooked at OpenVerse
 
-**Status — prepared for deployment. No public URL has been verified.** Use only synthetic offers. Anyone with the URL can read every draft and append versions. There is no account isolation, rate limiting or private merchant workspace. Use a dedicated demo database, keep a local backup demo and avoid real customer details.
+**[Verified public demo](https://offercooked.onrender.com)** · Deployed commit [`ea0fc5b`](https://github.com/amuisaddiction/offercooked/commit/ea0fc5b25a71047bfd6f00f7b5afd9132d087e2a)
+
+Render intentionally disables AI inference. The studio uses manual entry and `/api/health` reports `model: null`. The deterministic ledger and anomaly scoring remain available. See the [verification record](VERIFICATION.md) for the public checks and separate local Qwen test.
+
+**Use only synthetic offers.** Anyone with the URL can read every draft and append versions. There is no account isolation, rate limiting or private merchant workspace. Use a dedicated demo database, keep a local backup demo and avoid real customer details.
 
 ## Recommended topology
 
